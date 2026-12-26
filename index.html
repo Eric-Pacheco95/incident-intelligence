@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Incident Intelligence · Eric Pacheco</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg aria-hidden="true" class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h10M5 11h6M5 16h3"/><circle cx="16" cy="15" r="5"/><path d="m20 19 3 3"/></svg>
+      Incident Intelligence
+    </div>
+    <a href="https://github.com/Eric-Pacheco95/incident-intelligence">GitHub ↗</a>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <h1>Have we seen this before?</h1>
+    <p>Search incident notes and runbooks. Every result links a symptom to the original record.</p>
+  </section>
+  <section aria-label="Search records" class="panel search">
+    <form>
+      <input id="query" type="search" aria-label="Symptoms or error" placeholder="Search symptoms or error codes" value="Missing export delivery queue" maxlength="400" required>
+      <select id="service" aria-label="Service"></select>
+      <button class="primary">Search</button>
+    </form>
+    <div class="actions presets"><span class="hint">Try</span>
+      <button data-query="Invoice sync 429">Invoice sync 429</button>
+      <button data-query="Login certificate rotation">Login failure</button>
+      <button data-query="Missing export delivery queue">Missing export</button>
+    </div>
+  </section>
+  <div class="line source">
+    <span class="hint" id="source">Loading records…</span>
+    <div class="actions">
+      <button id="restore" hidden>Restore sample</button>
+      <a href="records.json" download="sample-incidents.json">Sample JSON ↓</a>
+      <button id="load">Open JSON</button><input id="file" type="file" accept=".json,application/json" hidden>
+    </div>
+  </div>
+  <p id="error" class="notice" role="alert" hidden></p>
+  <div class="grid">
+    <section class="panel matches">
+      <div class="line"><h2>Matches</h2><span id="count" class="pill" role="status"></span></div>
+      <div id="list"></div>
+    </section>
+    <section class="panel extract" aria-label="Source record">
+      <div class="line"><span class="overline">Original record</span><code id="ref"></code></div>
+      <h2 id="title"></h2><p id="body"></p>
+      <div id="terms" class="actions"></div>
+      <button id="copy">Copy with source ID</button><textarea id="text" aria-label="Source excerpt" readonly hidden></textarea>
+    </section>
+  </div>
+  <details><summary>How search works and where your data goes</summary>
+    <p>This browser ranks words found in titles, service names and notes. Rare terms count more. A match is a lead for a human to investigate. No model runs on this page.</p>
+    <p>Open an array of records with id, service, title and body. The file stays in this tab and is discarded on reload. For private records, use your own controlled installation.</p>
+    <pre>node cli.js "invoice sync 429" --file records.json</pre>
+  </details>
+  <footer><span>Built by <a href="https://github.com/Eric-Pacheco95">Eric Pacheco</a></span><a href="https://github.com/Eric-Pacheco95/incident-intelligence#quick-start">Run in your environment ↗</a></footer>
+</main>
+</body>
+</html>

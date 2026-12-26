@@ -1,0 +1,21 @@
+{
+  "name": "incident-intelligence",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Search incident evidence from your terminal, browser or MCP client.",
+  "exports": "./search.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test.js",
+    "evaluate": "node evaluate.js",
+    "start": "node cli.js",
+    "mcp": "node mcp.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3"
+  }
+}

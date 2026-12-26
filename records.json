@@ -1,0 +1,44 @@
+[
+  {
+    "id": "INC-412",
+    "service": "exports",
+    "title": "Delivery stalled after a retry",
+    "body": "The nightly export retry succeeded, but the receiver showed 13 of 18 reports. The delivery queue was paused during maintenance. The operator resumed the queue and checked every missing report ID against the receiving ledger."
+  },
+  {
+    "id": "RB-08",
+    "service": "exports",
+    "title": "Verify a missing export",
+    "body": "Match the export run ID against the receiving ledger before confirming delivery. If a report is missing, inspect the delivery queue and the age of the last receipt. Escalate to the delivery owner if the queue is paused."
+  },
+  {
+    "id": "INC-381",
+    "service": "exports",
+    "title": "Duplicate export receipts",
+    "body": "A timeout caused a second receipt for the same report. The operator grouped receipts by report ID and verified the destination before retrying."
+  },
+  {
+    "id": "INC-227",
+    "service": "billing",
+    "title": "Invoice sync returns 429",
+    "body": "Invoice sync slowed after a burst of requests. The upstream API returned HTTP 429. Respect the Retry-After header and lower concurrency before replaying the batch."
+  },
+  {
+    "id": "RB-17",
+    "service": "billing",
+    "title": "Reconcile invoice totals",
+    "body": "Compare invoice IDs and currency before comparing totals. Hold records with conflicting amounts for Finance review."
+  },
+  {
+    "id": "INC-203",
+    "service": "identity",
+    "title": "Users unable to sign in",
+    "body": "Login failed after a certificate rotation. One gateway still served the old certificate. The identity team verified the active certificate on every gateway."
+  },
+  {
+    "id": "RB-21",
+    "service": "identity",
+    "title": "Login failures after deployment",
+    "body": "Check the identity provider status and the certificate expiry time. Compare a failing gateway with a healthy one before requesting a rollback."
+  }
+]
