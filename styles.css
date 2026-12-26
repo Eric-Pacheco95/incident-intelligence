@@ -9,7 +9,7 @@ body,h1,h2,h3,p,ol,ul,pre,dl,dd{margin:0}
 body{min-width:300px;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1136px;margin:auto;padding:0 clamp(16px,4vw,54px)}
 header{background:white;border-bottom:1px solid var(--line)}
-header .wrap,.line,.brand,.actions,.pill,button,.btn,footer{display:flex;align-items:center;gap:10px}
+header .wrap,.line,.brand,.actions,button,.btn,footer{display:flex;align-items:center;gap:10px}
 header .wrap,.line,footer{justify-content:space-between}
 header .wrap{min-height:74px}
 .brand{font-size:19px;font-weight:720;letter-spacing:-.65px}
@@ -25,7 +25,6 @@ small,.hint{font-size:13px;line-height:1.5;color:var(--muted)}
 .mono,code,pre,.overline{font-family:var(--mono)}
 .overline{font-size:11px;letter-spacing:.1em;font-weight:bold;color:var(--accent);text-transform:uppercase}
 .intro{padding:36px 0 24px}
-.intro p{margin-top:10px;max-width:74ch;font-size:16px}
 button,input,select,textarea,.btn{font:inherit;color:inherit;min-width:0;max-width:100%}
 button,.btn,input,select,textarea{background:white;border:1px solid #c6d1d9;border-radius:9px;padding:10px 13px}
 button,.btn{font-size:14px;font-weight:600;cursor:pointer;justify-content:center;min-height:40px;text-decoration:none}
@@ -37,8 +36,6 @@ button:disabled,select:disabled{opacity:.6;cursor:default}
 [hidden]{display:none!important}
 .actions{flex-wrap:wrap}
 .panel{border:1px solid var(--line);background:white;border-radius:16px;min-width:0;padding:23px}
-.pill{display:inline-flex;color:var(--accent);background:var(--wash);padding:5px 9px;font-size:12px;font-weight:650;border-radius:6px;gap:6px}
-.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
 .grid{display:grid;gap:18px;align-items:start}
 .line{flex-wrap:wrap}
 pre{padding:14px;border-radius:9px;background:#f2f5f7;font-size:13px;line-height:1.54;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -51,7 +48,6 @@ footer a{font-weight:600;text-decoration:none}
 @media(max-width:740px){
   header .wrap{min-height:64px}
   .intro{padding:24px 0 19px}
-  .intro p{font-size:15px}
   .brand{font-size:16px;gap:8px}
   .mark{height:30px;width:30px;padding:5px}
   .panel{padding:16px;border-radius:13px}
@@ -78,9 +74,15 @@ form input,form select{height:47px;width:100%}
 .matches{padding:18px}
 .matches .line{margin-bottom:13px}
 #list{display:grid;gap:8px}
-#list button{display:block;text-align:left;line-height:1.4;padding:14px;font-weight:650;width:100%;overflow-wrap:anywhere}
+#list button{display:block;position:relative;text-align:left;line-height:1.4;padding:13px 32px 13px 13px;font-weight:650;width:100%;overflow-wrap:anywhere}
+#list button::after{content:"";position:absolute;right:15px;top:calc(50% - 4px);width:7px;height:7px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);opacity:.65}
+.grid[aria-busy=true] .panel{min-height:235px}
+.grid[aria-busy=true] .panel:last-child{min-height:310px}
+.grid[aria-busy=true] .panel>*{display:none}
+.grid[aria-busy=true] .panel::before{content:"";display:block;height:18px;width:60%;background:#edf0f3;border-radius:5px;box-shadow:0 44px #edf0f3,0 82px #edf0f3,0 120px #edf0f3}
 #list button[aria-pressed=true]{background:var(--wash);color:var(--ink);border-color:#5ca690}
 #list small{display:block;font-weight:500;margin-bottom:6px;font-family:var(--mono)}
+.grid:has(#list button){min-height:310px}
 .extract{border-top:4px solid var(--accent)}
 .extract h2{font-size:25px;margin:14px 0 10px;overflow-wrap:anywhere}
 #ref{color:var(--accent);font-size:14px;overflow-wrap:anywhere}

@@ -20,12 +20,11 @@
 <main class="wrap">
   <section class="intro">
     <h1>Have we seen this before?</h1>
-    <p>Search incident notes and runbooks. Every result links a symptom to the original record.</p>
   </section>
   <section aria-label="Search records" class="panel search">
     <form>
       <input id="query" type="search" aria-label="Symptoms or error" placeholder="Search symptoms or error codes" value="Missing export delivery queue" maxlength="400" required>
-      <select id="service" aria-label="Service"></select>
+      <select id="service" aria-label="Service"><option>All services</option></select>
       <button class="primary">Search</button>
     </form>
     <div class="actions presets"><span class="hint">Try</span>
@@ -43,16 +42,16 @@
     </div>
   </div>
   <p id="error" class="notice" role="alert" hidden></p>
-  <div class="grid">
+  <div class="grid" id="results" aria-busy="true">
     <section class="panel matches">
-      <div class="line"><h2>Matches</h2><span id="count" class="pill" role="status"></span></div>
+      <div class="line"><h2>Matches</h2><span id="count" class="hint" role="status"></span></div>
       <div id="list"></div>
     </section>
     <section class="panel extract" aria-label="Source record">
       <div class="line"><span class="overline">Original record</span><code id="ref"></code></div>
       <h2 id="title"></h2><p id="body"></p>
       <div id="terms" class="actions"></div>
-      <button id="copy">Copy with source ID</button><textarea id="text" aria-label="Source excerpt" readonly hidden></textarea>
+      <button id="copy" hidden>Copy with source ID</button><textarea id="text" aria-label="Source excerpt" readonly hidden></textarea>
     </section>
   </div>
   <details><summary>How search works and where your data goes</summary>

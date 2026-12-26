@@ -11,6 +11,8 @@ function select(hit) {
   $('title').textContent = hit?.title || 'Insufficient evidence';
   $('body').textContent = hit?.body || 'Try a more specific symptom, change the service filter or load additional records.';
   $('ref').textContent = hit?.id || '';
+  document.querySelector('.extract .line').hidden = !hit;
+  $('terms').hidden = !hit;
   $('terms').replaceChildren();
   for (const term of hit?.matches || []) {
     const tag = document.createElement('span');
@@ -46,6 +48,8 @@ function load(rows, isSample) {
   $('service').replaceChildren(new Option('All services',''),...services.map(s=>new Option(s,s)));
   $('source').textContent=(isSample?'Sample data':'Local file')+' · '+rows.length+' records · '+services.length+' services';
   $('restore').hidden=isSample || !sample;
+  $('results').hidden=false;
+  $('results').setAttribute('aria-busy','false');
   run();
 }
 document.querySelector('form').onsubmit=event=>{event.preventDefault();run();};
@@ -76,4 +80,12 @@ $('copy').onclick=async()=>{
 try {
   sample=await (await fetch('./records.json')).json();
   if (!search) load(sample,true);
-} catch { showError('Unable to load sample records. Open a JSON file or serve this folder over HTTP.'); }
+  else $('restore').hidden=false;
+} catch {
+  if (!search) {
+    $('results').setAttribute('aria-busy','false');
+    $('results').hidden=true;
+    $('source').textContent='No records loaded';
+    showError('Unable to load sample records. Open a JSON file or serve this folder over HTTP.');
+  }
+}
